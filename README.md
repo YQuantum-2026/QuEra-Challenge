@@ -18,6 +18,8 @@ It was the ghost of **Niels Bohr**, Denmark’s 1922 Nobel laureate in physics.
 
 Hamlet, having once before been visited by the ghost of a great Danish man, was perhaps less startled than one encountering such a thing for the first time.
 
+![image](assets/bohr_and_hamlet.png)
+
 But then the ghost spoke and chills went down Hamlet's spine:
 
 > *“List, list, O list.  
@@ -31,6 +33,8 @@ But before he could reply, the ghost of Bohr began to fade, whispering only:
 
 By morning, Hamlet had almost resolved to put on an **antic disposition** and wander the event in search of anyone who could explain the matter.  
 Instead, the QuEra team intercepted him and offered him a better plan: the QuEra Challenge.
+
+![image](assets/hamlet_and_quera.png)
 
 Now he needs your help.
 
@@ -46,8 +50,7 @@ This repo contains everything you need to get going. Mainly:
 - [`challenge.md`](challenge.md) contains the formal challenge statement, with directions and guidelines
 - Inside the `assets` folder you'll find
   - tutorials explaining how to get started with QuEra's python quantum toolkit Bloqade
-  - a cheat sheet with methods and processes in Bloqade you may find useful
-- [`pyproject.toml`](project.toml) is a configurational file from which you can easily recover all packages needed for the challenge, in their correct version
+- [`pyproject.toml`](pyproject.toml) is a configuration file from which you can easily recover all packages needed for the challenge, in their correct version
   
 
 ### Coding Infrastructure
