@@ -2,36 +2,41 @@
 
 > "To T or not to T, that is the question." — *Hamlet, Prince of Denmark*
 
-## Prologue: An aparition in New Haven
+## Prologue: An Apparition in New Haven
 
-Late last night, after arriving to New Haven, Hamlet, the Prince of Denmark, wandered alone through Yale’s mesmerizing neo-gothic courtyards. 
-He had come all the way from Denmark to YQuantum, eager to find a team and learn more about the current status of quantum computing research.
+Late last night, after arriving in New Haven, Hamlet, Prince of Denmark, wandered alone through Yale’s neo-gothic courtyards.  
+He had come all the way from Denmark to YQuantum, eager to join a team and learn more about the current state of quantum computing research.
 
-The air was cold. 
-The stone walls were silent. 
-Somewhere in the distance, a clock struck midnight.
-Then Hamlet saw him!
+The air was cold.  
+The stone walls were silent.  
+Somewhere in the distance, a clock struck midnight.  
+Then Hamlet saw him.
 
-A pale figure emerged between the arches, dressed not in armor but in the unmistakable posture of an old physicist deep in thought. 
-The apparition looked at Hamlet with grave patience. 
-It was the ghost of 1922 Danish Physics Nobel Prize winner **Niels Bohr**.
+A pale figure emerged between the arches, dressed not in armor but with the unmistakable bearing of an old physicist deep in thought.  
+The apparition looked at Hamlet with grave patience.  
+It was the ghost of **Niels Bohr**, Denmark’s 1922 Nobel laureate in physics.
 
-Hamlet, who was experienced in encountering ghosts of influential Danish men, was perhaps less surprised than he should have been.
+Hamlet, having once before been visited by the ghost of a great Danish man, was perhaps less startled than one encountering such a thing for the first time.
 
-But then, the ghost spoke and fear crept up Hamlet's spine:
+But then the ghost spoke and chills went down Hamlet's spine:
 
-> *"If you want to understand the state of quantum computing research, you should know that a single-qubit gate can be harder to implement than a two-qubit gate."*
+> *“List, list, O list.  
+> If thou wouldst know the present state of quantum computing, mark me well:  
+> a single-qubit gate can be harder to implement than a two-qubit gate.”*
 
-“A one-qubit gate is smaller. Simpler. Surely it should be easier,” thought Hamlet.
-But before he could ask a follow-up, the ghost of Bohr vanished, whispering
-> *"Think logical qubits..."*
+“A one-qubit gate is smaller. Simpler. Surely it should be easier,” thought Hamlet.  
+But before he could reply, the ghost of Bohr began to fade, whispering only:
 
-The QuEra found Hamlet this morning while setting up for YQuantum. 
-He had stayed out all night, spiraling in confusion, uttering nonsensical phrases about single-qubit operations like
-> "To T or not to T, that is the question"
+> *“Think logical qubits. Remember me.”*
 
-We thought you could help us bring Hamlet back to sanity by creating a write-up and showing him some code to visualize and understand what the father of quantum mechanics was trying to tell him.
-In the process, we thought that both him and your team would catch up with current open-problems in quantum, so it is a win-win for everyone.
+By morning, Hamlet had almost resolved to put on an **antic disposition** and wander the event in search of anyone who could explain the matter.  
+Instead, the QuEra team intercepted him and offered him a better plan: the QuEra Challenge.
+
+Now he needs your help.
+
+Using code, visualizations, and a technical write-up, your team will help Hamlet work through a genuine quantum mystery: why a seemingly simple one-qubit operation can become unexpectedly difficult to implement, especially once gate synthesis, error correction, and architecture constraints are considered in the picture.
+
+If all goes well, Hamlet will leave with a clearer answer and your team will leave with a sharper understanding of some of the key open challenges in quantum computing.
 
 ---
 
