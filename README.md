@@ -18,8 +18,6 @@ It was the ghost of **Niels Bohr**, Denmark’s 1922 Nobel laureate in physics.
 
 Hamlet, having once before been visited by the ghost of a great Danish man, was perhaps less startled than one encountering such a thing for the first time.
 
-![image](assets/bohr_and_hamlet.png)
-
 But then the ghost spoke and chills went down Hamlet's spine:
 
 > *“List, list, O list.  
@@ -33,8 +31,6 @@ But before he could reply, the ghost of Bohr began to fade, whispering only:
 
 By morning, Hamlet had almost resolved to put on an **antic disposition** and wander the event in search of anyone who could explain the matter.  
 Instead, the QuEra team intercepted him and offered him a better plan: the QuEra Challenge.
-
-![image](assets/hamlet_and_quera.png)
 
 Now he needs your help.
 

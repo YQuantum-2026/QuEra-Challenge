@@ -122,7 +122,7 @@ Like in Part 3, benchmark your approximations, track the new costs that appear, 
 ---
 
 ## Bonus Challenge — QuEra gates and STAR
-hamlet_a
+![image](assets/rus.png)
 Figure taken from *"Partially Fault-Tolerant Quantum Computing Architecture with Error-Corrected Clifford Gates and Space-Time Efficient Analog Rotations"* by *Akahoshi et al.*
 
 As a bonus, explore how the challenge changes when the physical gate set is replaced by QuEra’s $PhasedXZ+CZ$ gate set.
