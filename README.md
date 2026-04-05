@@ -1,124 +1,153 @@
-> "To T or not to T, that is the question." — *Hamlet, Prince of DenmarQ*
+# **Can a 1-Qubit Gate Be Harder Than a 2-Qubit Gate?**
 
-## Prologue: An Apparition in New Haven
+## **1. Introduction**
 
-Hamlet, Prince of DenmarQ, and his loyal friend Qoratio traveled from the land of DenmarQ to represent their kingdom at YQuantum and learn more about the current state of quantum computing research. After arriving in New Haven on Friday night, Qoratio convinced Hamlet to walk with him through Yale’s famous courtyards. Qoratio had heard a rumor that the ghost of an old physicist sometimes shared clues with hackathon participants in the middle of the night...
+At first glance, a 1-qubit gate seems simpler than a 2-qubit gate: it acts on fewer resources. This report builds a technical case for why this intuition breaks down in practice in certain circumstances. We start by focusing on the implementation of Z-rotations RZ(π/2^k) and tracing the growing cost of implementing them as k increases, followed by the exploration of magic state and their use in applying T gates in practice. We then propose a brief study of the STAR Architecture to support the claim that 
 
-The air was cold. The stone walls were silent. Somewhere in the distance, a clock struck midnight. Then they saw him. A pale figure emerged between the arches, dressed in medieval armor but with the unmistakable bearing of an old physicist. The apparition looked at Hamlet and Qoratio with grave patience.
+![placeholder](https://markdowntoword.io/placeholder.png)
 
-Then he spoke:
+Learning the gates with the Bloch sphere and how to use the Clifford + T gate set.
 
-> *“List, list, O list.*
-> *If thou wouldst know the present state of quantum computing, mark me well:*
-> *a 1-qubit gate can be harder to implement than a 2-qubit gate.”*
+## **2. The Clifford+T Gate Set**
 
-![hamlet.png](./assets/hamlet.png)
+The Clifford+T gate set {H, S, T, CNOT} is universal for quantum computing. Within this set, the gates are not equal in cost:
 
-“A 1-qubit gate is smaller. Simpler. Surely it should be easier,” thought Hamlet. Qoratio frowned, trying already to make sense of the claim. But before either of them could reply, the ghost began to fade, whispering only:
+- H, S, CNOT : cheap, fault-tolerant friendly
+- T : expensive, it cannot be applied transversally on most error-correcting codes
 
-> *“Think logical qubits. Remember me.”*
+ Studying  for large k= {0,1,2,3,4,5} reveals an obvious relationship between the first three values of k : i.e. a simple RZ(π/4) rotation requires exactly one T gate. But we start to try to find a combination of the T gate corresponding to k= 3, we end up with . Implementing such gate is actually an approximation problem requiring an **exponentially growing number of T gates** : this is the first sign that small angles are hard.
 
-Hamlet and Qoratio stayed up all night thinking about the ghost’s words. The claim still troubled them: how could a 1-qubit gate, so small and apparently so simple, become harder to implement than a 2-qubit gate? By morning, seeing no way to settle the matter on their own, they approached the QuEra team, who are known for their research in quantum error correction, and asked for help. The answer, they were told, would begin with the QuEra Challenge.
+We eventually understand that there is no unique solution, we only can approximate the T gate by using heuristics. With no idea of pattern, we try multiple combination of H, S and T. We get varying results from from simple combinations of H and T gates being repeated but nothing is below 10 % error. 
 
-Using a technical write-up with code and visualizations, your team will help Hamlet and Qoratio work through a genuine quantum mystery: why can a seemingly simple 1-qubit operation become unexpectedly difficult to implement? You will learn what happens to a 1-qubit gate when you factor in gate synthesis, error correction, and architecture constraints. If all goes well, Hamlet and Qoratio will leave with a clearer answer, and your team will leave with a sharper understanding of some of the key open challenges in modern quantum computing.
+From then on we try and algorithmic approach to test the different paths instead of statically repeating H and T as we had previously observed that there were sometimes good results when we did a combination like H T T. 
 
----
+The first algorithm we implement is a breadth-first search, we basically explore all combinations from every subset “branch” of the possible circuits.  We had our best result being barely under 0,04. 
 
-## Contents
+![placeholder](https://markdowntoword.io/placeholder.png)
 
-This repo contains everything you need to get going. Mainly:
+The second approach we had was using beam search, as the previous algorithm was too slow and gave limited results as we tried to go deeper, with added predefined gates in the set. This enriched gate set consisted of combinations that we observed were common. 
 
-- [`challenge.md`](challenge.md) contains the formal challenge statement, with directions and guidelines
-- `assets` folder contains images and files that are relevant for different parts of the challenge
-- [`bloqade_tutorial.ipynb`](bloqade_tutorial.ipynb) contains the tutorial from the workshop which you will find very useful
-- `yquantum.pptx` contains the presentation from the workshop
-- [`pyproject.toml`](pyproject.toml) is a configuration file from which you can easily recover all packages needed for the challenge, in their correct version
+For 22.5 [degrees] we approached the result with a distance of 0,029. 
 
-### Coding Infrastructure
+ ![placeholder](https://markdowntoword.io/placeholder.png)
 
-This challenge will get you started with basic knowledge to use QuEra's upcoming gate-based, error-correction-focused, hardware. To that end, you will be operating on our SDK [Bloqade](https://bloqade.quera.com/latest/digital/).
+With this algorithm we also had undeniably better results for the subsequent roots (that would otherwise either not return anything from the complexity or be above 0,04) which were the following: 
 
-To get the minimal packages installed all you have to do is make use of [`pyproject.toml`](https://www.notion.so/pyproject.toml) as follows:
+11.25 [degrees]: 0,0101
 
-### Setup (Python + `uv`)
+5.625 [degrees]: 0,02226
 
-**1) Install `uv`**
+Approximation of the sqrt(T) gate with H, S andT gate. 
 
-- **macOS / Linux:**
-    
-    ```bash
-    curl -LsSf <https://astral.sh/uv/install.sh> | sh
-    ```
-    
-- **Windows (PowerShell):**
-    
-    ```powershell
-    irm <https://astral.sh/uv/install.ps1> | iex
-    ```
-    
+## **3. Synthesizing Small Rotations**
 
-Verify:
+Using the Clifford+T gate set, we synthesized the family:
 
-```bash
-uv --version
-```
+![placeholder](https://markdowntoword.io/placeholder.png)
 
-**2) Install dependencies from the provided TOML**
+The approximation quality is measured by:
 
-From the project folder (where the TOML lives):
+![placeholder](https://markdowntoword.io/placeholder.png)
 
-```bash
-# create and sync virtual environment according to toml
-uv sync
-# activate it
-source .venv/bin/activate    # macOS/Linux
-# .venv\\Scripts\\activate     # Windows (PowerShell)
-```
+Key observations:
 
-With the above, you can just create python scripts and notebooks for your solution and run from the same folder where your new environment is. You will have the minimal infrastructure with which we can guarantee you can create meaningful solutions to the challenge! Still, you are welcome to bring other packages and software of your interest, if they can help you with your unique solutions!
+- For small n, exact synthesis is possible with few T gates
+- For large n, the T-count grows, and approximations accumulate error
+- The Solovay-Kitaev theorem guarantees approximations exist, but at a cost
 
----
+## **4. When T Gates Are Forbidden on the Data Qubit**
 
-## Submission and final deliverables
+In realistic hardware, **T gates cannot be applied directly** to the data qubit — they introduce too much noise. The solution is **T gate injection** via ancilla qubits:
 
-To submit:
+- Prepare a magic state on an ancilla qubit
+- Apply a CNOT between the ancilla and the data qubit
+- Measure the ancilla and apply a classical correction if needed
 
-1. Fork the challenge repository
-2. Push your changes to your fork
-3. Open a pull request from your fork against the original repo
+ ![placeholder](https://markdowntoword.io/placeholder.png)
 
-We will judge based on the latest commit we find in the pull request before the end of the competition (disregarding commits that were pushed after the end of the competition).
+T gate apply on psy
 
-Your pull request should contain:
+This means that implementing a single logical $T$ gate now costs:
 
-1. **A technical write-up** that explains, with plots, code examples and/or visualizations, when and why the statement “*a 1-qubit gate can be harder to implement than a 2-qubit gate”* is true. The five sections in the `challenge.md` file are a suggested path for building the understanding and gathering the material you will need to create an effective write-up. Your final write-up does not need to follow the order in which you explore the topics in `challenge.md`, but it should engage with the main ideas from each of the sections (except for part 5 which is an optional bonus). You should assume the reader is already familiar with Bloqade so you should not explain what Squin, PyQrack, Tsim, and other Bloqade tools are or how to use them.
-2. **Supporting code and figures** used to build your argument. All the code that is mentioned or used in the write-up should be clearly organized inside the repo. We suggest that you use explicit names for your files and that you consider using folders to organize different pieces of code. Remember that we should be able to run your code. Make sure that all dependencies are documented in the `pyproject.toml` file and that you use `uv` to manage your Python environments.
-3. **A presentation** that you will deliver at the end of the competition, where you share with us what you learned and the results you found. We encourage you to explain, to the best of your understanding, why this topic is important for the future of quantum computing.
+- 1+ ancilla qubit
+- 1 CNOT (a 2-qubit gate)
+- 1 measurement + classical feedforward
 
-Make sure all your files are on your pull request on time!
+We verify if the state T is apply on the state psy. We apply the T^-1 gate after the T gate. As T is a unitary matrix, the application of  give the identity matrix. If we find the same state at the start and the end, we can assure that the T state if apply to the physique Qubit logic. 
+We compare the density matrix of state vector à the start, after the application of T and at the end of the circuit. Finally the gate T is apply by magic one the logic Qubit. 
 
-### Note on AI use
+**A 1-qubit rotation now requires a 2-qubit gate to implement.** The further we apply T gate by magic, the further the depth, ancilla count, cnot count, measurment and feedforward growth by O(n).
 
-We will expect your team to be able to answer basic questions on whatever appears in your write-up and presentation. **If you use AI tools, we just ask that you add a very brief section (just a few sentences) at the end of your write-up and a slide in your presentation explaining what tools you have used and for what.**
+ ![placeholder](https://markdowntoword.io/placeholder.png)
 
-As long as you can fulfill that expectation, you are welcome to use AI in any way you like. If you are an advanced AI user, you are also welcome to experiment with your own agentic workflows. If you are looking for some ideas on how to create agentic workflows you can also check out the latter portion of the slides in the [working-with-coding-agents](https://github.com/Roger-luo/working-with-coding-agents) repo authored by Roger Luo, Scientific Software Lead at QuEra.
+ 
 
----
+​
 
-## Judging criteria
+T gate​
 
-Remember that this is a “**1-qubit challenge”**. A strong technical write-up should make a clear and engaging argument on why applying 1-qubit gates can be surprisingly complicated.
-The strongest submission will likely:
+T state injection​
 
-- Introduce the topic in a creative way
-- Use visualizations to build intuition
-- Explain what strategies were explored and why. How did you reason about what you discovered and what did you consider to be "better"?
-- Connect the different parts into a coherent story
-- Leave Hamlet and Qoratio (the reader) with a sharper sense of what the current status of quantum computing research is
+Depth​
 
-For the code and presentation we will reward:
+*O(n)*​
 
-- Correctness. Do your code and the methods you used make sense in this context?
-- Clarity. Can we easily understand and run the key portions of your code?
-- How far did you push the gate synthesis and the simulation methods? How did you navigate the different trade-offs presented in the challenge?
-- Quality of visualizations and comparisons. How did you use your technical skills to visualize/compare different approaches?
+*O(n)*​
+
+Ancilla count​
+
+*O(1)*​
+
+*O(n)*​
+
+CNOT count​
+
+*O(1)*​
+
+*O(n)*​
+
+Measurements​
+
+*O(1)*​
+
+*O(n)*​
+
+Feedforward​
+
+*O(1)*​
+
+*O(n)*​
+
+## **5. From Physical to Logical Qubit: The Steane Code**
+
+The $[[7,1,3]]$ Steane code encodes 1 logical qubit into 7 physical qubits. Allowing for stabilizer extraction, with Pauli observables. The transversal application of S gates and H gates isn't impacting the stabilizers value, but the T state transversal injection is, meaning it affects the error detection and cannot be applied in fault-tolerant computing.  
+
+![placeholder](https://markdowntoword.io/placeholder.png)
+
+## **6. Implementing Tsim circuit from a Stim File**
+
+Through this challenge, we implemented a library that allows us to import pre-built circuits saved in .stim file format, which we can then compile and run shots on. This approach significantly increases the flexibility of writing and testing different circuits.
+
+Having access to the files, we wrote a Jupyter notebook that enabled us to rapidly test different star fidelities and generate data for visualization. First, we compiled the detector sample. Then, we ran shots on the sample while adding a separate_observables variable to True, and finally, we calculated the mean of the logical bit results.
+
+I believe that if we had more time, we could have added post-selection based on the distance of the result. This would considerably improve the success rate and yield better data.
+
+## **7. Conclusion**
+
+The claim is true: **a 1-qubit gate can be harder than a 2-qubit gate**. The difficulty is not in the mathematical description, but in the physical implementation:
+
+- Small-angle rotations require many T gates
+- T gates cannot be applied directly, they must be teleported via ancillas and 2-qubit gates
+- Moving to a logical qubit amplifies every cost
+
+The deeper the target rotation RZ(π/2^k), the more expensive it becomes, in ancilla count, circuit depth, and error rate.
+
+## **References**
+
+- *"Quantum Computing, Universal Gate Sets"* — https://www.scottaaronson.com/qclec/16.pdf
+- *"The Solovay-Kitaev Algorithm"* — https://arxiv.org/pdf/quant-ph/0505030
+- *"Optimal ancilla-free Clifford+T approximation of z-rotations"* — https://arxiv.org/abs/1403.2975
+- *"Efficient synthesis of universal Repeat-Until-Success circuits"* — https://arxiv.org/abs/1404.5320
+- *"Partially Fault-tolerant Quantum Computing Architecture with Error-corrected Clifford Gates and Space-time Efficient Analog Rotations"* — https://arxiv.org/pdf/2303.13181
+- *"Practical quantum advantage on partially fault-tolerant quantum computer"* — https://arxiv.org/pdf/2408.14848
+- *"Transversal STAR architecture for megaquop-scale quantum simulation with neutral atoms"* — https://arxiv.org/pdf/2509.18294
